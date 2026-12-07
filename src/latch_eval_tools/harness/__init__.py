@@ -12,6 +12,7 @@ from latch_eval_tools.harness.claudecode import (
 )
 from latch_eval_tools.harness.grokbuild import run_grokbuild_task
 from latch_eval_tools.harness.minisweagent import run_minisweagent_task
+from latch_eval_tools.harness.omnispatial import run_omnispatial_task
 from latch_eval_tools.harness.openaicodex import run_openaicodex_task
 from latch_eval_tools.harness.pi import run_pi_chunk, run_pi_task
 from latch_eval_tools.harness.plotsagent import run_plotsagent_task
@@ -58,6 +59,7 @@ __all__ = [
     "run_claudecode_task",
     "run_grokbuild_task",
     "run_minisweagent_task",
+    "run_omnispatial_task",
     "run_openaicodex_task",
     "run_pi_chunk",
     "run_pi_task",

@@ -189,6 +189,7 @@ Built-in harness helpers:
 - `run_claudecode_task` (requires `ANTHROPIC_API_KEY` and `claude` CLI)
 - `run_openaicodex_task` (requires `OPENAI_API_KEY` or `CODEX_API_KEY` and `codex` CLI)
 - `run_pi_task` (requires `pi` CLI and the selected provider's API key)
+- `run_omnispatial_task` (the same pi run inside an image that has OmniSpatial installed; see [OmniSpatial harness](#omnispatial-harness))
 - `run_plotsagent_task` (experimental latch-plots harness)
 
 `run_pi_task` and `run_claudecode_task` resume the existing session in the running
@@ -227,3 +228,30 @@ retry time, and metadata includes `provider_retry_count` and
   }
 }
 ```
+
+## OmniSpatial harness
+
+`run_omnispatial_task` is the pi harness with [OmniSpatial](https://github.com/Zaoqu-Liu/OmniSpatial), a spatial omics
+analysis engine for agents, added. It uses the same pi flags, extensions, retry rules and answer protocol as
+`run_pi_task`; only the container image differs (OmniSpatial binary, its environments and skills installed), and one
+note after the data instructions says that OmniSpatial is available. pi has no MCP client, so the agent runs the
+OmniSpatial tools as shell commands (`omnispatial call <tool> <file> --params JSON --session DIR`); the image carries
+an `omnispatial-cli` skill and a `tools.json` with every tool's parameters for that.
+
+```python
+from latch_eval_tools import EvalRunner, run_omnispatial_task
+
+runner = EvalRunner("evals/qc/foo.json")
+runner.run(
+    agent_function=lambda task, work_dir: run_omnispatial_task(
+        task, work_dir, model_name="openrouter/deepseek/deepseek-v4-flash-0731"
+    )
+)
+```
+
+Build the image (the Dockerfile is `agent_env/omnispatial/Dockerfile`; see its header for the build command) and point
+the harness at it with `docker_image=` or `OMNISPATIAL_AGENT_IMAGE`.
+
+Nothing from the eval file except the task text and the data reaches the agent. `python -m latch_eval_tools.strip`
+writes agent-visible copies of eval files (id, task, data location, timeouts) for any tool that must stage evals next
+to an agent; it drops the grader configuration, `notes` and `metadata`.

@@ -231,7 +231,7 @@ retry time, and metadata includes `provider_retry_count` and
 
 ## OmniSpatial harness
 
-`run_omnispatial_task` is the pi harness with [OmniSpatial](https://github.com/Zaoqu-Liu/OmniSpatial), a spatial omics
+`run_omnispatial_task` is the pi harness with OmniSpatial (source release pending), a spatial omics
 analysis engine for agents, added. It uses the same pi flags, extensions, retry rules and answer protocol as
 `run_pi_task`; only the container image differs (OmniSpatial binary, its environments and skills installed), and one
 note after the data instructions says that OmniSpatial is available. pi has no MCP client, so the agent runs the
